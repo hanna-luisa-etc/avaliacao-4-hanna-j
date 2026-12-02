@@ -1,0 +1,473 @@
+:root {
+  --bg-principal: #16325b;
+  --bg-secundario: #1e4275;
+  --bg-card: #224b82;
+  --texto-principal: #ffffff;
+  --texto-suave: #d6e6fa;
+  --destaque: #f59e0b;
+  --destaque-hover: #d97706;
+  --borda: #4673ab;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #102647;
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--texto-principal);
+}
+
+.marca-icone {
+  font-size: 2.1rem;
+}
+
+.marca-nome {
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--destaque);
+}
+
+.btn-menu {
+  background: var(--bg-card);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 0.6rem;
+}
+
+.menu.aberto {
+  display: flex;
+}
+
+.menu a {
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu a:hover {
+  color: var(--destaque);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.78rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primario {
+  background: var(--destaque);
+  color: #102038;
+}
+
+.btn-primario:hover {
+  background: var(--destaque-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+}
+
+.btn-secundario:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+
+.hero {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #255696 0%, #16325b 75%);
+  border-bottom: 1px solid var(--borda);
+}
+
+.hero-centro {
+  max-width: 760px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.18;
+  margin-bottom: 1rem;
+  color: var(--texto-principal);
+}
+
+.hero p {
+  color: var(--texto-suave);
+  font-size: 1.08rem;
+  margin-bottom: 1.6rem;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.secao {
+  padding: 3.5rem 0;
+  scroll-margin-top: 84px;
+}
+
+.secao-alternativa {
+  background: var(--bg-secundario);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.secao-cabecalho {
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.secao-cabecalho p {
+  color: var(--texto-suave);
+}
+
+.barra-busca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 620px;
+}
+
+.barra-busca input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.78rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: #ffffff;
+  color: #10243e;
+  font-size: 0.98rem;
+}
+
+.resultado-busca {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--destaque);
+  min-height: 1.4rem;
+}
+
+.resultado-busca a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.grade-livros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card-livro {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(7, 17, 34, 0.25);
+}
+
+.card-livro figure {
+  height: 280px;
+  padding: 1rem;
+  background: #132c52;
+  border-bottom: 1px solid var(--borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-livro img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.card-corpo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.autor, .sinopse-curta {
+  color: var(--texto-suave);
+  font-size: 0.94rem;
+}
+
+.sinopse-curta strong {
+  color: var(--destaque);
+}
+
+.card-rodape {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.preco {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--destaque);
+}
+
+.reserva-centralizada {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.reserva-cabecalho {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.reserva-cabecalho h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-bottom: 0.45rem;
+}
+
+.reserva-cabecalho p {
+  color: var(--texto-suave);
+}
+
+.formulario {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 1.75rem;
+  display: grid;
+  gap: 0.8rem;
+  box-shadow: 0 8px 20px rgba(7, 17, 34, 0.25);
+}
+
+.formulario label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.formulario input, .formulario select {
+  width: 100%;
+  padding: 0.78rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: #ffffff;
+  color: #10243e;
+}
+
+.campo-email-sugestao {
+  position: relative;
+}
+
+.lista-sugestao-email {
+  display: none;
+  margin-top: 0.35rem;
+  border-radius: 8px;
+  background: #102647;
+  border: 1px solid var(--destaque);
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.lista-sugestao-email.visivel {
+  display: block;
+}
+
+.item-sugestao-email {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: transparent;
+  color: var(--texto-principal);
+  border: none;
+  text-align: left;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.item-sugestao-email:hover {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--destaque);
+}
+
+.formulario button {
+  margin-top: 0.4rem;
+}
+
+.mensagem-form {
+  color: var(--destaque);
+  font-weight: 600;
+  text-align: center;
+  min-height: 1.4rem;
+}
+
+.mensagem-form.mensagem-sucesso {
+  margin-top: 0.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid var(--destaque);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.mensagem-form.mensagem-sucesso .titulo-sucesso,
+.mensagem-form.mensagem-sucesso .livro-sucesso {
+  color: var(--destaque);
+  font-weight: 700;
+}
+
+.rodape {
+  background: #0d1e38;
+  border-top: 1px solid var(--borda);
+  padding: 1.5rem 0;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.redes a {
+  color: var(--texto-principal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.redes a:hover {
+  color: var(--destaque);
+}
+
+@media (max-width: 480px) {
+  .card-rodape, .barra-busca {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .btn-menu {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    gap: 1.5rem;
+    padding-top: 0;
+  }
+
+  .grade-livros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rodape-conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade-livros {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
